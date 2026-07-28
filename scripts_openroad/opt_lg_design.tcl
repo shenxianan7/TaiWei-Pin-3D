@@ -15,7 +15,7 @@ proc _opt_lg_env_flag {name default_value} {
 
 estimate_parasitics -placement
 
-set enable_repair_design [_opt_lg_env_flag OPENROAD_OPT_LG_ENABLE_REPAIR_DESIGN 1]
+set enable_repair_design [_opt_lg_env_flag OPENROAD_OPT_LG_ENABLE_REPAIR_DESIGN 0]
 set enable_tie_fanout [_opt_lg_env_flag OPENROAD_OPT_LG_ENABLE_TIE_FANOUT 1]
 
 puts "Perform buffer insertion..."

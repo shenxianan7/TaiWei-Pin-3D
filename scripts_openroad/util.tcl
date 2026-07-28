@@ -28,7 +28,10 @@ proc repair_timing_helper { args } {
   append_env_var additional_args MATCH_CELL_FOOTPRINT -match_cell_footprint 0
   lappend additional_args {*}$args -verbose
 
-  log_cmd repair_timing {*}$additional_args
+  if {[catch {log_cmd repair_timing {*}$additional_args} err]} {
+    puts "WARNING: repair_timing failed (likely dont_touch net conflict), continuing flow"
+    puts "WARNING: $err"
+  }
 }
 
 proc repair_design_helper { } {

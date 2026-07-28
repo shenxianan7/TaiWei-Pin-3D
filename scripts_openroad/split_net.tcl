@@ -60,6 +60,15 @@ namespace eval ::tier_split_or2 {
     high_util_forbid         0.8
     near_tie_ratio           0.05
   }
+    # Env var overrides for AI Agent tuning
+    if {[info exists ::env(PIN3D_UTIL_SAFE)]}       { set util_safe $::env(PIN3D_UTIL_SAFE) }
+    if {[info exists ::env(PIN3D_UTIL_ALPHA)]}      { set util_alpha $::env(PIN3D_UTIL_ALPHA) }
+    if {[info exists ::env(PIN3D_UTIL_WEIGHT)]}     { set util_weight $::env(PIN3D_UTIL_WEIGHT) }
+    if {[info exists ::env(PIN3D_HBT_WEIGHT)]}      { set hbt_weight $::env(PIN3D_HBT_WEIGHT) }
+    if {[info exists ::env(PIN3D_AREA_WEIGHT)]}     { set area_weight $::env(PIN3D_AREA_WEIGHT) }
+    if {[info exists ::env(PIN3D_HIGH_UTIL_FORBID)]} { set high_util_forbid $::env(PIN3D_HIGH_UTIL_FORBID) }
+    if {[info exists ::env(PIN3D_NEAR_TIE_RATIO)]}   { set near_tie_ratio $::env(PIN3D_NEAR_TIE_RATIO) }
+
   array set NAME_SET {}
   array set MASTER_LOOKUP {}
   array set BUFFER_MASTER_CHOICES {}
